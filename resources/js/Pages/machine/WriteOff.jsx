@@ -24,7 +24,7 @@ export default function WriteOff({
     const [qty, setQty] = useState("");
     const [serial, setSerial] = useState("");
     const [description, setDescription] = useState("");
-    const [datePurchase, setDatePurchase] = useState("");
+    const [dateManufactured, setDateManufactured] = useState("");
     const [currentId, setCurrentId] = useState(null);
 
     // --- DROPDOWN ---
@@ -35,7 +35,7 @@ export default function WriteOff({
         setQty("");
         setSerial("");
         setDescription("");
-        setDatePurchase("");
+        setDateManufactured("");
         setCurrentId(null);
     };
 
@@ -49,10 +49,10 @@ export default function WriteOff({
 
         if (machine) {
             setSerial(machine.serial);
-            setDatePurchase(machine.acquired_date);
+            setDateManufactured(machine.manufactured_date);
         } else {
             setSerial("");
-            setDatePurchase("");
+            setDateManufactured("");
         }
     };
 
@@ -70,7 +70,7 @@ export default function WriteOff({
                 qty,
                 serial_no: serial,
                 description,
-                date_purchase: datePurchase,
+                date_manufactured: dateManufactured,
             }, {
                 onSuccess: () => {
                     alert("✅ Write Off added successfully.");
@@ -90,7 +90,7 @@ export default function WriteOff({
             qty,
             serial_no: serial,
             description,
-            date_purchase: datePurchase,
+            date_manufactured: dateManufactured,
         }, {
             onSuccess: () => {
                 alert("✅ Write Off updated successfully.");
@@ -118,7 +118,7 @@ const confirmDelete = () => {
         setQty(item.qty);
         setSerial(item.serial_no);
         setDescription(item.description);
-        setDatePurchase(item.date_purchase);
+        setDateManufactured(item.date_manufactured);
         setShowViewModal(true);
     };
 
@@ -127,7 +127,7 @@ const confirmDelete = () => {
         setQty(item.qty);
         setSerial(item.serial_no);
         setDescription(item.description);
-        setDatePurchase(item.date_purchase);
+        setDateManufactured(item.date_manufactured);
         setCurrentId(item.id);
         setShowEditModal(true);
     };
@@ -172,7 +172,7 @@ const confirmDelete = () => {
 
             <div className="flex justify-between mb-4">
                 <h1 className="text-2xl font-bold">
-                    <UnorderedListOutlined /> Write-Off Machine List
+                    <UnorderedListOutlined />  Write-Off Machine List
                 </h1>
 
                 <button
@@ -188,8 +188,8 @@ const confirmDelete = () => {
                     { key: "qty", label: "Qty" },
                     { key: "serial_no", label: "Serial" },
                     { key: "description", label: "Description" },
-                    { key: "date_purchase", label: "Date Purchase" },
-                    { key: "created_by", label: "Responsible" },
+                    { key: "date_manufactured", label: "Date Manufactured" },
+                    { key: "remarks", label: "Notes" },
                     { key: "action", label: "Action" },
                 ]}
                 data={dataWithAction}
@@ -226,8 +226,8 @@ const confirmDelete = () => {
                     setSerial={setSerial}
                     description={description}
                     setDescription={setDescription}
-                    datePurchase={datePurchase}
-                    setDatePurchase={setDatePurchase}
+                    dateManufactured={dateManufactured}
+                    setDateManufactured={setDateManufactured}
                     machines={machines}
                     readOnly={false}
                     onSubmit={handleAddSubmit}
@@ -251,7 +251,7 @@ const confirmDelete = () => {
                     qty={qty}
                     serial={serial}
                     description={description}
-                    datePurchase={datePurchase}
+                    dateManufactured={dateManufactured}
                     readOnly={true}
                 />
             </Modal>
@@ -276,8 +276,8 @@ const confirmDelete = () => {
                     setSerial={setSerial}
                     description={description}
                     setDescription={setDescription}
-                    datePurchase={datePurchase}
-                    setDatePurchase={setDatePurchase}
+                    dateManufactured={dateManufactured}
+                    setDateManufactured={setDateManufactured}
                     machines={machines}
                     readOnly={false}
                     onSubmit={handleEditSubmit}
@@ -315,8 +315,8 @@ function FormContent({
     setSerial,
     description,
     setDescription,
-    datePurchase,
-    setDatePurchase,
+    dateManufactured,
+    setDateManufactured,
     machines = [],
     readOnly,
     onSubmit,
@@ -326,7 +326,7 @@ function FormContent({
         const machine = machines.find(m => m.machine_num === value);
         if (machine) {
             setSerial(machine.serial);
-            setDatePurchase(machine.acquired_date);
+            setDateManufactured(machine.manufactured_date);
         }
     };
 
@@ -375,12 +375,12 @@ function FormContent({
             
 
             <div>
-                <label>Date Purchase</label>
+                <label>Date Manufactured</label>
                 <input
                     type="text"
-                    value={datePurchase}
+                    value={dateManufactured}
                     disabled={readOnly}
-                    onChange={(e) => setDatePurchase?.(e.target.value)}
+                    onChange={(e) => setDateManufactured?.(e.target.value)}
                     className="w-full border p-2 bg-gray-100 rounded-md"
                     required
                 />
@@ -390,10 +390,10 @@ function FormContent({
     <div className="flex justify-end">
         <button
             onClick={onSubmit}
-            disabled={!qty || !description || !serial || !datePurchase}
+            disabled={!qty || !description || !serial || !dateManufactured}
             className={`px-4 py-2 rounded flex items-center gap-1
                 ${
-                    !qty || !description || !serial || !datePurchase
+                    !qty || !description || !serial || !dateManufactured
                         ? 'bg-gray-400 cursor-not-allowed'
                         : 'bg-green-600 hover:bg-green-700 text-white'
                 }

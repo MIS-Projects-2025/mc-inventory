@@ -50,6 +50,7 @@ const FIELD_GROUPS = {
     title: "Location & Ownership",
     fields: [
       { name: "location", label: "Current Location", type: "select", optionsKey: "location"  },
+      { name: "factory", label: "Owner", type: "select", optionsKey: "factory"  },
       { name: "ownership", label: "Ownership", type: "select", optionsKey: "ownership" },
     ],
   },
@@ -57,6 +58,8 @@ const FIELD_GROUPS = {
   technical: {
     title: "Technical Specifications",
     fields: [
+      { name: "dimension", label: "Dimension" },
+      { name: "input_voltage", label: "Input Voltage" },
       { name: "phase", label: "Phase" },
       { name: "hz", label: "Hertz" },
       { name: "amp", label: "Ampere" },
@@ -104,6 +107,7 @@ export default function TnrMachine({
   model,
   oem,
   location,
+  factory,
   ownership,
 }) {
   const [selectedMachine, setSelectedMachine] = useState(null);
@@ -125,6 +129,7 @@ export default function TnrMachine({
   model,
   oem,
   location,
+factory,
   ownership,
 };
 
@@ -251,7 +256,7 @@ const handleDelete = (id) => {
 
   const submitEdit = e => {
     e.preventDefault();
-    router.post(route("tnr.machine.update", selectedMachine.id), formData, {
+    router.put(route("tnr.machine.update", selectedMachine.id), formData, {
       onSuccess: () => window.location.reload(),
     });
   };
@@ -368,13 +373,14 @@ const getStatusClass = (status) => {
 
        <DataTable
                 columns={[
-                    { key: "machine_num", label: "Machine" },
+                    { key: "machine_num", label: "Machine ID" },
                     { key: "machine_feed_type", label: "Feed Type" },
                     { key: "machine_manufacturer", label: "Manufacturer" },
                     {key: "machine_platform" , label: "Platform"},
                     {key: "pmnt_no" , label: "PMNT."},
                     {key: "model" , label: "Model"},
                     {key: "location" , label: "Location"},
+                    {key: "factory" , label: "Owner"},
                     {key: "serial" , label: "serial"},
                     {key: "status" , label: "Status"},
                     {key: "ownership" , label: "Ownership"},
@@ -393,7 +399,7 @@ const getStatusClass = (status) => {
                 routeName={route("tnr.machine.index")}
                 filters={tableFilters}
                 rowKey="machine_num"
-                showExport={false}
+                showExport={true}
             />
 
       {/* ================= VIEW DRAWER ================= */}
@@ -402,7 +408,7 @@ const getStatusClass = (status) => {
   placement="right"
   open={isViewModalOpen}
   onClose={closeAll}
-  size={995}  // pwede 70vw, 80vw, 100vw
+  size={695}  // pwede 70vw, 80vw, 100vw
  styles={{ body: { padding: 0 } }}
 
 >
@@ -464,7 +470,7 @@ const getStatusClass = (status) => {
   placement="right"
   open={isEditModalOpen || isAddModalOpen}
   onClose={closeAll}
-  size={995}
+  size={695}
 >
   <form
     onSubmit={isEditModalOpen ? submitEdit : submitAdd}
@@ -489,7 +495,7 @@ const getStatusClass = (status) => {
     </div>
 
     {/* FIELDS */}
-    <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+    <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
   {FIELD_GROUPS[activeTab].fields
     .filter(f => f.name !== "remarks") // exclude remarks here
     .map(f => (
@@ -539,7 +545,7 @@ const getStatusClass = (status) => {
             value={formData[f.name] || ""}
             onChange={handleChange}
             className="w-full border border-gray-500 rounded px-2 py-1 text-lg"
-            required
+           required={!["manufactured_date", "age"].includes(f.name)}
           />
         )}
 

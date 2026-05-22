@@ -32,7 +32,7 @@ class WriteOffController extends Controller
                         ->orderBy('id', 'desc');
                 },
 
-                'searchColumns' => ['qty', 'serial_no', 'description', 'date_purchase'],
+                'searchColumns' => ['qty', 'serial_no', 'description', 'date_manufactured'],
             ]
         );
 
@@ -73,14 +73,14 @@ class WriteOffController extends Controller
             'qty' => 'required|string|max:255',
             'serial_no'    => 'required|string|max:255',
             'description'       => 'required|string|max:255',
-            'date_purchase'    => 'required|string|max:255',
+            'date_manufactured'    => 'required|string|max:255',
         ]);
 
         DB::connection('eeportal')->table('write_off_tbl')->insert([
             'qty' => $request->qty,
             'serial_no'    => $request->serial_no,
             'description'       => $request->description,
-            'date_purchase'    => $request->date_purchase,
+            'date_manufactured'    => $request->date_manufactured,
             'created_by'      => session('emp_data')['emp_name'] ?? null,
         ]);
 
@@ -101,7 +101,7 @@ class WriteOffController extends Controller
             'qty' => 'required',
             'serial_no'    => 'required',
             'description'       => 'required',
-            'date_purchase'    => 'required',
+            'date_manufactured'    => 'required',
         ]);
 
         DB::connection('eeportal')->table('write_off_tbl')
@@ -110,7 +110,7 @@ class WriteOffController extends Controller
                 'qty' => $request->qty,
                 'serial_no'    => $request->serial_no,
                 'description'       => $request->description,
-                'date_purchase'    => $request->date_purchase,
+                'date_manufactured'    => $request->date_manufactured,
                 'updated_by'      => session('emp_data')['emp_name'] ?? null,
             ]);
 

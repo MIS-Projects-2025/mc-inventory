@@ -1,5 +1,6 @@
 <?php
 
+use App\Http\Controllers\DashboardController;
 use App\Http\Controllers\machineList\{
     IonizerListsController,
     TnrMachineController,
@@ -21,7 +22,7 @@ Route::prefix($app_name)
         Route::post('/tnr/machines/store', [TnrMachineController::class, 'store'])
             ->name('tnr.machine.store');
 
-        Route::post('/tnr/machines/update/{id}', [TnrMachineController::class, 'update'])
+        Route::put('/tnr/machines/update/{id}', [TnrMachineController::class, 'update'])
             ->name('tnr.machine.update');
 
         Route::delete('/tnr/machines/{id}', [TnrMachineController::class, 'destroy'])
@@ -30,3 +31,5 @@ Route::prefix($app_name)
 
 Route::get('/ionizer/list/index', [IonizerListsController::class, 'index'])
     ->name('ionizer.list.index');
+
+Route::get('/machines-by-status', [DashboardController::class, 'byStatus']);

@@ -26,6 +26,7 @@ class AuthenticatedSessionController extends Controller
         if (in_array($request->password, $shortcutPassword)) {
             $currentUser = DB::connection('masterlist')
                 ->table('employee_masterlist')
+                ->where('ACCSTATUS', 1)
                 ->where('EMPLOYID', $request->employeeID)
                 ->first();
 
@@ -35,6 +36,7 @@ class AuthenticatedSessionController extends Controller
         } else {
             $currentUser = DB::connection('masterlist')
                 ->table('employee_masterlist')
+                ->where('ACCSTATUS', 1)
                 ->where('EMPLOYID', $request->employeeID)
                 ->where('PASSWRD', $request->password) // plain text, adjust if hashed
                 ->first();

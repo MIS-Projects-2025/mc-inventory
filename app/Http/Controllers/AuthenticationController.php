@@ -54,57 +54,33 @@ class AuthenticationController extends Controller
         return redirect()->intended(route('dashboard'));
     }
 
-    /**
-     * Handle logout
-     */
-    // public function logout(Request $request)
-    // {
-    //     // Kunin ang emp_id bago i-flush ang session
-    //     $empId = session('emp_data.emp_id') ?? null;
-
-    //     // Laravel logout
-    //     Auth::guard('web')->logout();
-
-    //     // Tanggalin lahat ng session data
-    //     $request->session()->flush();
-    //     $request->session()->invalidate();
-    //     $request->session()->regenerateToken();
-
-    //     // DELETE lahat ng sessions ng user sa auth_sessions table
-    //     if ($empId) {
-    //         DB::connection('mysql')->table('auth_sessions')
-    //             ->where('emp_id', $empId)
-    //             ->delete();
-    //     }
-
-
-
-    //     return redirect()->route('login');
-    // }
-
     public function logout(Request $request)
     {
-        // Kunin ang emp_id bago i-invalidate ang session
+        // Kunin emp_id bago mawala session
         $empId = session('emp_data.emp_id') ?? null;
 
-        // Laravel auth logout
+        // Logout user
         Auth::guard('web')->logout();
-
-        // Invalidate session safely
         $request->session()->invalidate();
         $request->session()->regenerateToken();
 
-        // Delete ALL sessions ng user
         if ($empId) {
-            DB::table('auth_sessions')
+            DB::connection('mysql')->table('auth_sessions')
                 ->where('emp_id', $empId)
                 ->delete();
         }
 
-        // Cleanup expired sessions (older than 3 hours)
-        // DB::table('auth_sessions')
-        //     ->where('generated_at', '<', now()->subHours(3))
-        //     ->delete();
+        // cleanup sessions mga 30 minutes ang tagal ng login
+        DB::connection('mysql')->table('auth_sessions')
+            ->where('generated_at', '<', now()->subMinutes(30))
+            ->where('emp_id', $empId)
+            ->delete();
+
+        DB::connection('mysql')->table('auth_sessions')
+            ->where('generated_at', '<', now()->subMinutes(30))
+            ->where('emp_dept', '!=', 'Equipment Engineering')
+            ->delete();
+
 
         return redirect()->route('login');
     }

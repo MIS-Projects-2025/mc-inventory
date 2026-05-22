@@ -59,7 +59,7 @@ class TnrMachineController extends Controller
                         ->orderBy('id', 'desc');
                 },
 
-                'searchColumns' => ['machine_num', 'model', 'machine_platform', 'machine_feed_type', 'machine_manufacturer',  'status', 'pmnt_no', 'location', 'ownership'],
+                'searchColumns' => ['machine_num', 'machine_feed_type', 'machine_manufacturer', 'machine_platform',  'pmnt_no', 'model', 'location', 'factory', 'serial',  'status', 'ownership'],
             ]
         );
 
@@ -112,6 +112,13 @@ class TnrMachineController extends Controller
             ->orderBy('location')
             ->pluck('location', 'location');
 
+        $factory = DB::connection('server25')->table('machine_list')
+            ->whereNotNull('factory')
+            ->whereNotIn(DB::raw('TRIM(LOWER(factory))'), ['', 'n/a', '-', 'to be update'])
+            ->distinct()
+            ->orderBy('factory')
+            ->pluck('factory', 'factory');
+
         $oem = DB::connection('server25')->table('machine_list')
             ->whereNotNull('oem')
             ->whereNotIn(DB::raw('TRIM(LOWER(oem))'), ['', 'n/a', '-', 'to be update'])
@@ -139,6 +146,7 @@ class TnrMachineController extends Controller
             'machine_manufacturer' => $machine_manufacturer,
             'status' => $status,
             'location' => $location,
+            'factory' => $factory,
             'oem' => $oem,
             'ownership' => $ownership,
             'tableFilters' => $request->only([
@@ -170,55 +178,27 @@ class TnrMachineController extends Controller
     {
         // Validate form data
         $validated = $request->validate([
-            'machine_num' => 'nullable|string',
-            'machine_feed_type' => 'nullable|string',
-            'machine_manufacturer' => 'nullable|string',
-            'machine_platform' => 'nullable|string',
-            'machine_description' => 'nullable|string',
-            'company_rec_id' => 'nullable|string',
-            'customer_rec_id' => 'nullable|string',
-            'status' => 'nullable|string',
-            "pmnt_no" => 'nullable|string',
-            "cn_no" => 'nullable|string',
-            "orig_loc" => 'nullable|string',
-            "site_loc" => 'nullable|string',
-            "location" => 'nullable|string',
-            "oem" => 'nullable|string',
-            "model" => 'nullable|string',
-            "serial" => 'nullable|string',
-            "machine_type" => 'nullable|string',
-            "pm_personnel" => 'nullable|string',
-            "platform" => 'nullable|string',
-            "category" => 'nullable|string',
-            "level" => 'nullable|string',
-            "dimension" => 'nullable|string',
-            "operating_supply" => 'nullable|string',
-            "phase" => 'nullable|string',
-            "hz" => 'nullable|string',
-            "amp" => 'nullable|string',
-            "power_consumption" => 'nullable|string',
-            "weight" => 'nullable|string',
-            "spph" => 'nullable|string',
-            "cap_shift" => 'nullable|string',
-            "cap_delay" => 'nullable|string',
-            "cap_mo" => 'nullable|string',
-            "manufactured_date" => 'nullable|string',
-            "age" => 'nullable|string',
-            "condition" => 'nullable|string',
-            "acquired_from" => 'nullable|string',
-            "acquisition_type" => 'nullable|string',
-            "acquired_date" => 'nullable|string',
-            "unit_price" => 'nullable|string',
-            "acquired_amount" => 'nullable|string',
-            "useful_life" => 'nullable|string',
-            "monthly_depreciation" => 'nullable|string',
-            "last_date_depreciation" => 'nullable|string',
-            "netbook_value" => 'nullable|string',
-            "purpose_acquisition" => 'nullable|string',
-            "specify_machine_replaced" => 'nullable|string',
-            "date_transfer" => 'nullable|string',
-            "consigned" => 'nullable|string',
-            // 👉 optional: dagdagan mo lahat ng fields mo dito kung gusto mong strict validation
+            'machine_num' => 'required|string',
+            'model' => 'required|string',
+            'machine_platform' => 'required|string',
+            'machine_feed_type' => 'required|string',
+            'pmnt_no' => 'required|string',
+            'cn_no' => 'required|string',
+            'serial' => 'required|string',
+            'machine_manufacturer' => 'required|string',
+            'status' => 'required|string',
+            'manufactured_date' => 'required|string',
+            'location' => 'required|string',
+            'factory' => 'required|string',
+            'oem' => 'required|string',
+            'dimension' => 'required|string',
+            'input_voltage' => 'required|string',
+            'phase' => 'required|string',
+            'hz' => 'required|string',
+            'amp' => 'required|string',
+            'age' => 'required|string',
+            'ownership' => 'required|string',
+
         ]);
 
         $validated['updated_by'] = session('emp_data')['emp_name'] ?? null;

@@ -341,7 +341,7 @@ const getRemarksClass = (remarks) => {
 
        <DataTable
                 columns={[
-                    { key: "machine_num", label: "Machine" },
+                    { key: "machine_num", label: "Machine ID" },
                     { key: "machine_name", label: "Machine Name" },
                     { key: "manufacturer", label: "Manufacturer" },
                     {key: "pmnt_no" , label: "Pmnt No."},

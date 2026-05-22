@@ -24,6 +24,8 @@ require __DIR__ . '/writeoff.php';
 
 require __DIR__ . '/dthm.php';
 
+require __DIR__ . '/ionizer.php';
+
 
 Route::get('/maintenance', function () {
     return Inertia::render('Maintenance');

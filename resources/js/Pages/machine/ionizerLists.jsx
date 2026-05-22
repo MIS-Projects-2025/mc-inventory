@@ -232,14 +232,14 @@ const handleChange = e => {
 
   const submitEdit = e => {
     e.preventDefault();
-    router.post(route("machine.update", selectedMachine.id), formData, {
+    router.put(route("ionizer.update", selectedMachine.id), formData, {
       onSuccess: () => window.location.reload(),
     });
   };
 
   const submitAdd = e => {
     e.preventDefault();
-    router.post(route("machine.store"), formData, {
+    router.post(route("ionizer.store"), formData, {
       onSuccess: () => window.location.reload(),
     });
   };
