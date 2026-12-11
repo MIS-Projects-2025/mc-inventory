@@ -12,27 +12,27 @@ export default function NavLinks() {
             <SidebarLink
                 href={route("dashboard")}
                 label="Dashboard"
-                icon={
-                    <i className="fas fa-tachometer-alt"></i>
-                }
-               
+                icon={<i className="fas fa-tachometer-alt"></i>}
             />
 
-            {["17807", "1328", "1836"].includes(emp_data?.emp_id) && (
-              <SidebarLink
-                href={route("ionizer.list.index")}
-                label="Ionizer List"
-                icon={
-                  <i className="fa-solid fa-fan"></i>
-                }
-                        // notifications={5}
-              />
+            {(["superadmin", "admin", "engineer"].includes(
+                emp_data?.emp_role,
+            ) ||
+                ["17807", "1328", "1836"].includes(emp_data?.emp_id)) && (
+                <SidebarLink
+                    href={route("ionizer.list.index")}
+                    label="Ionizer List"
+                    icon={<i className="fa-solid fa-fan"></i>}
+                    // notifications={5}
+                />
             )}
-            {(["superadmin", "admin", "engineer"].includes(emp_data?.emp_role) ||
-  (["pmtech"].includes(emp_data?.emp_role) && ["1742"].includes(emp_data?.emp_id))
-) && (
-  <div>
-            {/* <SidebarLink
+            {(["superadmin", "admin", "engineer"].includes(
+                emp_data?.emp_role,
+            ) ||
+                (["pmtech"].includes(emp_data?.emp_role) &&
+                    ["1742"].includes(emp_data?.emp_id))) && (
+                <div>
+                    {/* <SidebarLink
                 href={route("machine.list.index")}
                 label="Machine Lists"
                 icon={
@@ -41,79 +41,70 @@ export default function NavLinks() {
                         // notifications={5}
             /> */}
 
-            <SidebarLink
-                href={route("tnr.machine.index")}
-                label="TNR Machine"
-                icon={
-                   <i className="fas fa-gear"></i>
-                }
+                    <SidebarLink
+                        href={route("tnr.machine.index")}
+                        label="TNR Machine"
+                        icon={<i className="fas fa-gear"></i>}
                         // notifications={5}
-            />
+                    />
 
-            <SidebarLink
-                href={route("non.tnr.machine.index")}
-                label="Non-TNR Machine"
-                icon={
-                   <i className="fas fa-gears"></i>
-                }
+                    <SidebarLink
+                        href={route("non.tnr.machine.index")}
+                        label="Non-TNR Machine"
+                        icon={<i className="fas fa-gears"></i>}
                         // notifications={5}
-            />
-             </div>
-)}
+                    />
+                </div>
+            )}
 
-                        {(
-  ["superadmin", "admin", "engineer"].includes(emp_data?.emp_role) ||
-  (["pmtech"].includes(emp_data?.emp_role) && ["17807", "1836"].includes(emp_data?.emp_id))
-) && (
-  <div>
-     <SidebarLink
-                href={route("dthm.index")}
-                label="DTHM List"
-                icon={
-                   <i className="fa-solid fa-tachograph-digital"></i>
-                }
+            {(["superadmin", "admin", "engineer"].includes(
+                emp_data?.emp_role,
+            ) ||
+                (["pmtech"].includes(emp_data?.emp_role) &&
+                    ["1836", "1742"].includes(emp_data?.emp_id))) && (
+                <div>
+                    <SidebarLink
+                        href={route("dthm.index")}
+                        label="DTHM List"
+                        icon={
+                            <i className="fa-solid fa-tachograph-digital"></i>
+                        }
                         // notifications={5}
-            />
- </div>
-)}
+                    />
+                </div>
+            )}
 
-         
-
-         
             <SidebarLink
                 href={route("harddown.index")}
                 //  href={route("maintenance")}
-                label="Hard Down List"
+                label="hard down report"
                 icon={
-                   <i className="fa-solid fa-down-left-and-up-right-to-center"></i>
+                    <i className="fa-solid fa-down-left-and-up-right-to-center"></i>
                 }
-                        // notifications={5}
+                // notifications={5}
             />
 
             <SidebarLink
                 href={route("writeoff.index")}
                 label="Write Off Machines"
-                icon={
-                   <i className="fa-solid fa-ban"></i>
-                }
-                        // notifications={5}
+                icon={<i className="fa-solid fa-ban"></i>}
+                // notifications={5}
             />
-            
 
-            {(
-  ["superadmin", "admin", "engineer"].includes(emp_data?.emp_role) ||
-  (["pmtech"].includes(emp_data?.emp_role) && ["1742"].includes(emp_data?.emp_id))
-) && (
-  <div>
-    <SidebarLink
-      href={route("admin")}
-      label="Administrators"
-      icon={<i className="fa-solid fa-user-tie"></i>}
-      // notifications={5}
-    />
-  </div>
-)}
-
+            {(["superadmin", "admin", "engineer"].includes(
+                emp_data?.emp_role,
+            ) ||
+                (["pmtech"].includes(emp_data?.emp_role) &&
+                    ["1742"].includes(emp_data?.emp_id))) && (
+                <div>
+                    <SidebarLink
+                        href={route("admin")}
+                        label="Administrators"
+                        icon={<i className="fa-solid fa-user-tie"></i>}
+                        // notifications={5}
+                    />
+                </div>
+            )}
         </nav>
     );
 }

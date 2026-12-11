@@ -28,7 +28,7 @@ class DashboardController extends Controller
                 ->orderBy('id', 'desc')
                 ->get(); // ✅ NO PAGINATION
 
-            return Inertia::render('YourPage', [
+            return Inertia::render('Dashboard', [
                 'modalData' => $machines, // 👈 NEW
             ]);
         }
@@ -138,6 +138,11 @@ class DashboardController extends Controller
         $writeoffMachines = DB::connection('server25')
             ->table('machine_list')
             ->where('status', 'Write-Off')
+            ->count();
+
+        $transferedMachines = DB::connection('server25')
+            ->table('machine_list')
+            ->where('status', 'Transferred Machine')
             ->count();
 
 
@@ -454,6 +459,7 @@ class DashboardController extends Controller
             'consignedMachines' => $consignedMachines,
             'ownedMachines' => $ownedMachines,
             'writeoffMachines' => $writeoffMachines,
+            'transferedMachines' => $transferedMachines,
             'statuses' => $statusCounts,
             'emp_data' => session('emp_data') ?? [],
 

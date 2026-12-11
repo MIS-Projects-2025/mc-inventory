@@ -18,7 +18,7 @@ class AdminMiddleware
             return redirect()->route('login');
         }
 
-        if (!in_array($empData['emp_role'], ['superadmin', 'admin', 'pmtech', 'seniortech'])) {
+        if (!in_array($empData['emp_role'], ['superadmin', 'admin', 'pmtech', 'seniortech', 'engineer'])) {
             return redirect()->route('dashboard');
         }
 

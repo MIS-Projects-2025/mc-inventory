@@ -35,7 +35,7 @@ const FIELD_GROUPS = {
       { name: "cn_no", label: "CN No" },
       { name: "manufacturer", label: "Manufacturer", type: "select", optionsKey: "manufacturer" },
       { name: "remarks", label: "Remarks", type: "select", optionsKey: "remarks" },
-      
+
     ],
   },
 };
@@ -177,7 +177,7 @@ useEffect(() => {
 
 
 
-  
+
 
 
 const handleChange = e => {
@@ -364,7 +364,7 @@ const getRemarksClass = (remarks) => {
                 routeName={route("non.tnr.machine.index")}
                 filters={tableFilters}
                 rowKey="machine_num"
-                showExport={false}
+                showExport={true}
             />
 
       {/* ================= VIEW DRAWER ================= */}
@@ -507,8 +507,8 @@ const getRemarksClass = (remarks) => {
             Serial number already exists
           </p>
         )}
-        {f.name === "cn_no" && 
-          !isCnumValid && 
+        {f.name === "cn_no" &&
+          !isCnumValid &&
           formData.cn_no !== "Calibration not required" && (
             <p className="text-red-500 text-xs">
               CN number already exists
@@ -534,7 +534,7 @@ const getRemarksClass = (remarks) => {
   type="submit"
   disabled={!isMachineNumValid || !isPMNTValid || !isSerialValid || !isCnumValid }
   className={`px-4 py-2 rounded text-white ${
-    !isMachineNumValid || !isPMNTValid || !isSerialValid || !isCnumValid 
+    !isMachineNumValid || !isPMNTValid || !isSerialValid || !isCnumValid
       ? "bg-gray-400 cursor-not-allowed"
       : "bg-emerald-500 hover:bg-emerald-600"
   }`}
